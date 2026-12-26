@@ -1,0 +1,774 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26344d;
+    line-height: 1.6;
+}
+
+h2 {
+    color: #102b5c;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    color: #68758b;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    background: #102b5c;
+    color: white;
+    min-height: 75px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #d4a017;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #d4a017;
+}
+
+.logout-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.logout-btn {
+    padding: 9px 18px;
+    background: #d4a017;
+    color: #102b5c;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #f0bd35;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    min-height: 480px;
+    background:
+        linear-gradient(
+            rgba(8, 28, 65, 0.85),
+            rgba(8, 28, 65, 0.85)
+        ),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+    color: white;
+}
+
+.hero-subtitle {
+    color: #d4a017;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #d4a017;
+    color: #102b5c;
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #f0bd35;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 14px;
+    border-bottom: 5px solid #d4a017;
+    box-shadow: 0 5px 20px rgba(16, 43, 92, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+}
+
+.dashboard-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+    color: #102b5c;
+    font-size: 17px;
+}
+
+.dashboard-card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #d4a017;
+    margin-top: 10px;
+}
+
+
+/* =====================================
+   BOOK AVAILABILITY REPORT
+===================================== */
+
+.availability-section {
+    background: white;
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.report-card {
+    background: #102b5c;
+    padding: 25px;
+    border-radius: 12px;
+    border-bottom: 5px solid #d4a017;
+    color: white;
+}
+
+.report-card h3 {
+    color: #d4a017;
+    font-size: 17px;
+}
+
+.report-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#availabilityReport {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.availability-card {
+    background: #f4f7fc;
+    border: 1px solid #e1e7f0;
+    border-left: 5px solid #d4a017;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.availability-card h4 {
+    color: #102b5c;
+    margin-bottom: 12px;
+}
+
+.availability-card p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   CATEGORY STATISTICS
+===================================== */
+
+.category-section {
+    padding: 60px 7%;
+    text-align: center;
+    background: #f4f7fc;
+}
+
+#categorySummary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.category-summary-card {
+    background: #102b5c;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-bottom: 5px solid #d4a017;
+    box-shadow: 0 4px 15px rgba(16, 43, 92, 0.12);
+    text-align: center;
+}
+
+.category-summary-card h3 {
+    color: #d4a017;
+    margin-bottom: 12px;
+}
+
+.category-summary-card p {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.category-chart-item {
+    max-width: 850px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.category-chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-weight: 600;
+    color: #102b5c;
+    margin-bottom: 8px;
+}
+
+.category-chart-track {
+    width: 100%;
+    height: 17px;
+    background: #dfe6f1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.category-chart-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #102b5c, #d4a017);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+
+/* =====================================
+   BOOK COLLECTION
+===================================== */
+
+.books-section {
+    padding: 65px 7%;
+    background: white;
+    text-align: center;
+}
+
+.book-search,
+.member-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px auto 35px;
+    max-width: 950px;
+}
+
+.book-search input,
+.member-search input {
+    flex: 1 1 250px;
+    min-width: 180px;
+}
+
+.book-search input,
+.member-search input,
+.book-search select {
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    font-size: 14px;
+}
+
+.book-search input:focus,
+.member-search input:focus,
+.admin-form input:focus,
+.admin-form select:focus {
+    border-color: #d4a017;
+    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.12);
+}
+
+.book-search select {
+    flex: 0 1 180px;
+}
+
+.book-search button,
+.member-search button {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 10px 17px;
+    background: #102b5c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.book-search button:hover,
+.member-search button:hover {
+    background: #d4a017;
+    color: #102b5c;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.book-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e1e7f0;
+    box-shadow: 0 5px 18px rgba(16, 43, 92, 0.08);
+    text-align: left;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(16, 43, 92, 0.14);
+}
+
+.book-cover {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #eef2f8;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.book-card h3 {
+    color: #102b5c;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.book-card p {
+    color: #596579;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+#bookList .book-actions button,
+#memberList .book-actions button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 75px;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.book-actions button {
+    background: #102b5c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 15px;
+    cursor: pointer;
+}
+
+.book-actions button:hover {
+    background: #d4a017;
+    color: #102b5c;
+}
+
+
+/* =====================================
+   ADMIN FORMS
+===================================== */
+
+.admin-section {
+    padding: 65px 7%;
+    background: #f4f7fc;
+    text-align: center;
+}
+
+.admin-form {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(16, 43, 92, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.admin-form input,
+.admin-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.admin-form button {
+    width: 100%;
+    padding: 13px;
+    background: #102b5c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-form button:hover {
+    background: #d4a017;
+    color: #102b5c;
+}
+
+.sub-heading {
+    color: #102b5c;
+    text-align: center;
+    margin: 35px 0 15px;
+}
+
+
+/* =====================================
+   MEMBER MANAGEMENT
+===================================== */
+
+#memberList {
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   LOAN MANAGEMENT
+===================================== */
+
+#loanList {
+    margin-top: 25px;
+}
+
+#loanList .book-card {
+    border-top: 4px solid #d4a017;
+}
+
+#loanList .book-card button {
+    margin-top: 15px;
+    padding: 10px 16px;
+    background: #102b5c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#loanList .book-card button:hover {
+    background: #d4a017;
+    color: #102b5c;
+}
+
+
+/* =====================================
+   ADMIN PROFILE
+===================================== */
+
+.admin-profile {
+    padding: 60px 7%;
+    background: white;
+    text-align: center;
+}
+
+.admin-profile h2 {
+    margin-bottom: 30px;
+}
+
+.profile-card {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: #f4f7fc;
+    border-radius: 15px;
+    border-top: 5px solid #d4a017;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.profile-card h3 {
+    color: #102b5c;
+}
+
+.profile-card p {
+    color: #444;
+    margin: 15px 0;
+}
+
+.profile-active {
+    color: #16803c;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.about-section {
+    padding: 65px 10%;
+    text-align: center;
+    background: #f4f7fc;
+}
+
+.about-section p {
+    max-width: 850px;
+    margin: 15px auto;
+    color: #596579;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    background: #102b5c;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer h3 {
+    color: #d4a017;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .dashboard,
+    .availability-section,
+    .category-section,
+    .books-section,
+    .admin-section,
+    .admin-profile,
+    .about-section {
+        padding: 45px 5%;
+    }
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .book-search,
+    .member-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .book-search input,
+    .member-search input,
+    .book-search select {
+        width: 100%;
+        flex: auto;
+    }
+
+    .book-search button,
+    .member-search button {
+        width: 100%;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form {
+        padding: 20px;
+    }
+
+    .category-chart-label {
+        font-size: 13px;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+
+}

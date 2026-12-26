@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Digital Library</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #102b5c, #244d85);
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .login-container h1 {
+            color: #102b5c;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-container .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #d5dbea;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .login-container input:focus {
+            border-color: #d4a017;
+            box-shadow: 0 0 5px rgba(212,160,23,0.3);
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #d4a017;
+            color: #102b5c;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-container button:hover {
+            background: #f0bd35;
+        }
+
+        .login-error {
+            color: #d62828;
+            background: #fff0f0;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #102b5c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #d4a017;
+        }
+
+        .login-footer {
+            margin-top: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-logo">📚</div>
+
+        <h1>Digital Library</h1>
+
+        <p class="subtitle">Administrator Login</p>
+
+        <!-- Login Error Message -->
+        <p class="login-error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <!-- Login Form -->
+        <form action="/admin/login" method="post">
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter Admin Email"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <!-- <a href="/" class="back-link">
+            ← Back to Home
+        </a> -->
+
+        <div class="login-footer">
+            Digital Library Management System
+        </div>
+
+    </div>
+
+</body>
+</html>

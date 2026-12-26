@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Library Management System</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        📚 Digital Library
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#books">Books</a>
+        <a href="#add-book">Add Books</a>
+        <a href="#members">Members</a>
+        <a href="#loans">Loans</a>
+        <a href="#admin">Admin</a>
+        <a href="#about">About</a>
+
+        <form th:action="@{/admin/logout}" method="post"
+              class="logout-form">
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+    </nav>
+
+</header>
+
+
+<!-- HOME -->
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-subtitle">WELCOME TO YOUR DIGITAL LIBRARY</p>
+
+        <h1>Digital Library Management System</h1>
+
+        <p>
+            Discover, manage and explore your favourite books
+            with our modern digital library platform.
+        </p>
+
+        <a href="#books" class="hero-button">
+            Explore Books
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard">
+
+    <h2>Library Dashboard</h2>
+
+    <p class="section-description">
+        Overview of your library activities.
+    </p>
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📚</div>
+            <h3>Total Books</h3>
+            <p id="totalBooks">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">👥</div>
+            <h3>Total Members</h3>
+            <p id="totalMembers">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📖</div>
+            <h3>Active Loans</h3>
+            <p id="activeLoans">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">✅</div>
+            <h3>Returned Books</h3>
+            <p id="returnedBooks">0</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOK AVAILABILITY REPORT -->
+<section class="availability-section">
+
+    <h2>Book Availability Report</h2>
+
+    <div class="report-summary">
+
+        <div class="report-card">
+            <h3>Total Copies</h3>
+            <p id="reportTotalCopies">0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Available Copies</h3>
+            <p id="reportAvailableCopies">0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Issued Copies</h3>
+            <p id="reportIssuedCopies">0</p>
+        </div>
+
+    </div>
+
+    <div id="availabilityReport"></div>
+
+</section>
+
+
+<!-- CATEGORY STATISTICS -->
+<section id="category-report" class="category-section">
+
+    <h2>Book Category Statistics</h2>
+
+    <p class="section-description">
+        Explore the number of books available in each category.
+    </p>
+
+    <div id="categorySummary"></div>
+
+    <div id="categoryChart"></div>
+
+</section>
+
+
+<!-- BOOK COLLECTION -->
+<section id="books" class="books-section">
+
+    <h2>Our Book Collection</h2>
+
+    <p class="section-description">
+        Browse and search books in the library.
+    </p>
+
+    <div class="book-search">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search books by title">
+
+        <button type="button" onclick="searchBooks()">
+            Search
+        </button>
+
+        <button type="button" onclick="loadBooks()">
+            Show All
+        </button>
+
+        <select
+            id="categoryFilter"
+            onchange="filterBooksByCategory()">
+
+            <option value="">All Categories</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="Technology">Technology</option>
+            <option value="History">History</option>
+            <option value="Education">Education</option>
+            <option value="Others">Others</option>
+
+        </select>
+
+    </div>
+
+    <div id="bookList" class="book-grid"></div>
+
+</section>
+
+
+<!-- ADD BOOK -->
+<section id="add-book" class="admin-section">
+
+    <h2>Add New Book</h2>
+
+    <p class="section-description">
+        Enter the details below to add a book to the library.
+    </p>
+
+    <form id="bookForm" class="admin-form">
+
+        <input
+            type="text"
+            id="bookTitle"
+            placeholder="Book Title"
+            required>
+
+        <input
+            type="text"
+            id="bookAuthor"
+            placeholder="Author Name"
+            required>
+
+        <input
+            type="text"
+            id="bookISBN"
+            placeholder="ISBN Number"
+            required>
+
+        <input
+            type="text"
+            id="bookCategory"
+            placeholder="Book Category"
+            required>
+
+        <input
+            type="url"
+            id="bookCoverImage"
+            placeholder="Book Cover Image URL">
+
+        <input
+            type="number"
+            id="bookQuantity"
+            placeholder="Total Quantity"
+            min="1"
+            required>
+
+        <button type="submit">
+            Add Book
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- MEMBER MANAGEMENT -->
+<section id="members" class="admin-section">
+
+    <h2>Member Management</h2>
+
+    <p class="section-description">
+        Register and manage library members.
+    </p>
+
+    <form id="memberForm" class="admin-form">
+
+        <input
+            type="text"
+            id="memberName"
+            placeholder="Full Name"
+            required>
+
+        <input
+            type="email"
+            id="memberEmail"
+            placeholder="Email Address"
+            required>
+
+        <input
+            type="tel"
+            id="memberPhone"
+            placeholder="Phone Number"
+            required>
+
+        <select id="membershipType" required>
+
+            <option value="">Select Membership</option>
+            <option value="Basic">Basic</option>
+            <option value="Premium">Premium</option>
+            <option value="Student">Student</option>
+
+        </select>
+
+        <button type="submit">
+            Register Member
+        </button>
+
+    </form>
+
+
+    <h3 class="sub-heading">Registered Members</h3>
+
+    <div class="member-search">
+
+        <input
+            type="text"
+            id="memberSearchInput"
+            placeholder="Search members by name">
+
+        <button type="button" onclick="searchMembers()">
+            Search
+        </button>
+
+        <button type="button" onclick="loadMembers()">
+            Show All
+        </button>
+
+    </div>
+
+    <div id="memberList" class="book-grid"></div>
+
+</section>
+
+
+<!-- LOAN MANAGEMENT -->
+<section id="loans" class="admin-section">
+
+    <h2>Book Issue & Return Management</h2>
+
+    <p class="section-description">
+        Issue books to members and manage returned books.
+    </p>
+
+    <form id="loanForm" class="admin-form">
+
+        <input
+            type="number"
+            id="loanBookId"
+            placeholder="Enter Book ID"
+            min="1"
+            required>
+
+        <input
+            type="number"
+            id="loanMemberId"
+            placeholder="Enter Member ID"
+            min="1"
+            required>
+
+        <button type="submit">
+            Issue Book
+        </button>
+
+    </form>
+
+    <h3 class="sub-heading">Loan Records</h3>
+
+    <div id="loanList" class="book-grid"></div>
+
+</section>
+
+
+<!-- ADMIN PROFILE -->
+<section id="admin" class="admin-profile">
+
+    <h2>Administrator Profile</h2>
+
+    <div class="profile-card">
+
+        <div class="profile-icon">👨‍💻</div>
+
+        <h3>Library Administrator</h3>
+
+        <p>
+            Email: admin@digitallibrary.com
+        </p>
+
+        <p>
+            Role: System Administrator
+        </p>
+
+        <span class="profile-active">
+            ● Active
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+
+    <h2>About Our Digital Library</h2>
+
+    <p>
+        The Digital Library Management System is designed to
+        simplify book management, member registration and
+        book issue and return activities.
+    </p>
+
+    <p>
+        Our platform provides an easy-to-use interface for
+        managing library information efficiently.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <h3>📚 Digital Library Management System</h3>
+
+    <p>
+        Making knowledge accessible through technology.
+    </p>
+
+    <p>
+        © 2026 Digital Library. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>
